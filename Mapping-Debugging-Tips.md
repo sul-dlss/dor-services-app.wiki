@@ -11,9 +11,11 @@ desc_props = Cocina::FromFedora::Descriptive.props(mods: ng_xml)
 
 pp desc_props;nil
 
-Cocina::Models::Validator.validate(Cocina::Models::Description, desc_props.with_indifferent_access) # see the validation error
+Cocina::Models::Validator.validate(Cocina::Models::Description, desc_props.with_indifferent_access) 
 
-c = Cocina::Models::Description.new(desc_props) 
-puts c.to_json # try the mapping
+# see the validation error, examine the hash props to see what the problem might be, you can try altering the hash manually and then re-validating
+
+c = Cocina::Models::Description.new(desc_props) # runs the validation and then maps if successful
+puts c.to_json
 
 ```

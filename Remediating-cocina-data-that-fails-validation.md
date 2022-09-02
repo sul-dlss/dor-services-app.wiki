@@ -1,4 +1,4 @@
-If you bad data that fails remediation in cocina-models (e.g. a bad date in the source data that is invalid), you will get a 500 error from Argo (which is passed through from DSA) when trying to view the object in Argo, which will direct you the library status page.
+If you have bad data that fails remediation in cocina-models (e.g. a bad date in the source data that is invalid), you will get a 500 error from Argo (which is passed through from DSA) when trying to view the object in Argo, which will direct you the library status page.
 
 There will be an HB alert in DSA that looks something like this: https://app.honeybadger.io/projects/50568/faults/87824955
 

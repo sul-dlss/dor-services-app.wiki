@@ -102,3 +102,16 @@ client = Dor::Services::Client.object(druid)
 # test the call
 client.workspace.reset
 ```
+
+In this particular case, you can even just see which the dor-services-client is doing and perform the action directly on DSA, without being concerned with timeouts.  In this case, for example, it is just making a single reset call in DSA:
+
+```
+ssh dor_services@dor-services-app-prod-a.stanford.edu
+cd dor_services/current
+bin/rails c -e p
+
+# verify the version 
+ResetWorkspaceService.reset(druid: 'druid:rm242zg2446', version: 1)
+```
+
+```

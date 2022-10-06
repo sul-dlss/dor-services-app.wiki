@@ -95,11 +95,10 @@ ROBOT_ENVIRONMENT=production bin/console
 # configure client
 Dor::Services::Client.configure(url: Settings.dor_services.url,token: Settings.dor_services.token,enable_get_retries: true)
 
-# test the call
 druid='druid:rm242zg2446'
 client = Dor::Services::Client.object(druid)
+# see if your options stuck by examining class here
 
-# see if your options stuck here
-
+# test the call
 client.workspace.reset
 ```

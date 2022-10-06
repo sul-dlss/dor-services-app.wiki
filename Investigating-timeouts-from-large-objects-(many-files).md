@@ -1,9 +1,11 @@
+# Overview
 It is possible for objects with many files, and therefore very large cocina representations, can timeout during processing.  This is because some steps are asynchronous and need to load/pass along very large data structures over API calls, which can time out.
 
 An investigation started with an object with >6k resources (and >24k files) was timing out during assemblyWF.  This is the ticket https://github.com/sul-dlss/common-accessioning/issues/1005 and the object https://argo.stanford.edu/view/druid:rm242zg2446 and the HB alert https://app.honeybadger.io/projects/52894/faults/88727290
 
 The fix was was extend the timeout for dor-services-app calls made via dor-services-client: https://github.com/sul-dlss/dor-services-client/pull/306
 
+# Investigating
 Investigation into the issue involved looking at the HB alert, determining the timeout was when posting data to dor-services, and then walking through the code on both the common-accessioning console and then dor-services-app to see what was taking a long time.  This also involved saving large data structures to disk and reloading them on DSA.
 
 
@@ -11,6 +13,7 @@ Investigation into the issue involved looking at the HB alert, determining the t
 
 ```
 ssh lyberadmin@common-accessioning-prod-b
+cd common-accessioning/current
 ROBOT_ENVIRONMENT=production bin/console
 druid='druid:rm242zg2446'
 
@@ -72,4 +75,31 @@ cocina_object = Cocina::Models.build(params.except(:action, :controller, :id).to
 
 # save the object (can never get here because of all the output above
 UpdateObjectService.update(cocina_object, skip_lock: true);
+```
+
+# Testing Longer Timeouts
+
+Want to test a long running call with a longer timeout manually?  For example, the #reset-workspace call?  
+
+Go to common-accessioning, and then paste in the Dor::Services::Client class (https://github.com/sul-dlss/dor-services-client/blob/main/lib/dor/services/client.rb) from dor-services-client gem, increasing the timeout or other parameters needed before pasting in.
+
+Then configure the client, and look at the class to see if it contains your update.  You can then use the client on the console with the updated timeouts.
+
+```
+ssh lyberadmin@common-accessioning-prod-b
+cd common-accessioning/current
+ROBOT_ENVIRONMENT=production bin/console
+
+## paste in Dor::Services::Client class after adjusting
+
+# configure client
+Dor::Services::Client.configure(url: Settings.dor_services.url,token: Settings.dor_services.token,enable_get_retries: true)
+
+# test the call
+druid='druid:rm242zg2446'
+client = Dor::Services::Client.object(druid)
+
+# see if your options stuck here
+
+client.workspace.reset
 ```

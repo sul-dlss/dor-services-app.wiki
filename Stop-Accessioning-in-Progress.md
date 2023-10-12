@@ -21,3 +21,7 @@ RAILS_ENV=production bundle exec rake cleanup:bulk_stop_accessioning['tmp/druids
 ```
 
 You can also add `:dryrun` if you want to view output only and not actually perform the actions (same as above for single druid).
+
+## H2 Items
+
+If the object was an H2 item, the H2 app also needs to reset the item back into draft.  This is not done from the rake task (which does not have access to the H2 database).  This should be separately as described here: https://github.com/sul-dlss/happy-heron/wiki/Fix-a-draft-an-item-stuck-in-accessioning

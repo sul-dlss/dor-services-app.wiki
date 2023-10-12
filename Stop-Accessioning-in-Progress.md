@@ -27,6 +27,6 @@ You can also add `:dryrun` if you want to view output only and not actually perf
 If the object was an H2 item, the H2 app also needs to reset the item back into draft.  This is not done from the rake task (which does not have access to the H2 database).  This should be done separately as shown below: (Note: the full process is also described here https://github.com/sul-dlss/happy-heron/wiki/Fix-a-draft-an-item-stuck-in-accessioning but some of the steps in that wiki page are taken care of by the rake task, so if you have used the rake task above, you only need reset the state as shown below).
 
 On the H2 rails console:
-```
+```ruby
 Work.find_by(druid: 'druid:ab123bc4567').head.update(state: 'first_draft')
 ```

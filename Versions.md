@@ -60,6 +60,7 @@ A number of workflows assist with assembly. These include:
 * gisAssemblyWF
 * wasCrawlPreassemblyWF
 * wasSeedPreassemblyWF
+* ocrWF
 
 An object is referred to as assembling when any of these workflows are running.
 

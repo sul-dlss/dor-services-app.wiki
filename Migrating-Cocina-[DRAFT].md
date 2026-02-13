@@ -9,7 +9,7 @@ See the [README](https://github.com/sul-dlss/dor-services-app?tab=readme-ov-file
   * future Argo "discard draft" feature
   * accessioning clean-up
 
-In the case of older, closed versions, remediating or migrating the cocina description can be excessively burdensome, or in some cases, the correct new data may not be known. 
+In the case of older, closed versions, remediating or migrating the cocina description can be excessively burdensome and in some cases, the correct new data may not be known. 
 * In the case where these need to be viewed, Argo is being updated to be able to render the Cocina as raw JSON. The description available in the Description button is being updated to render the JSON via cocina_display (with a fallback to raw JSON). 
 * Older closed versions that are with a UserVersion (AKA public version) can still be withdrawn and later restored even if not migrated, since cocina_display should be able to render the JSON for previous versions. 
 

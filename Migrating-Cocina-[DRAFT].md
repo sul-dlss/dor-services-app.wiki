@@ -15,6 +15,6 @@ In the case of older, closed versions, remediating or migrating the cocina descr
 
 If a situation arises where an unmigrated and invalid older version description is unexpectedly needed, it may be manually remediated. 
 
-In short, for description changes, migrate necessary versions; migrate all if reasonable. 
+In short, for `description` changes, it's required to migrate necessary versions; migrate all if reasonable. 
 
 

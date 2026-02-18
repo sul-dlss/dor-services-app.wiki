@@ -13,7 +13,7 @@ In the case of older, closed versions, remediating or migrating the cocina descr
 * In a case where an unmigrated, invalid version need to be viewed, Argo is being updated to be able to render the cocina as raw JSON. The description available in the Description button is being updated to render the JSON via cocina_display (with a fallback to raw JSON). 
 * Older closed versions that are associated with a UserVersion (AKA public version) can still be withdrawn and later restored even if not migrated, since cocina_display should be able to render the JSON for previous versions. It is however possible that some now invalid data would not display on PURL. 
 
-If a situation arises where an unmigrated and invalid older version description is unexpectedly needed, it may be manually remediated. 
+If a situation arises where an unmigrated and invalid older version description is unexpectedly needed, it may be [remeditated](https://github.com/sul-dlss/dor-services-app/wiki/Remediating-cocina-data-that-fails-validation). 
 
 In short, for `description` changes, it's required to migrate necessary versions; migrate all if reasonable. 
 
